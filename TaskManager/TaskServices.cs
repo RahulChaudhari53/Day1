@@ -2,17 +2,24 @@
 
 public class TaskServices
 {
-    private List<Task> tasks = new List<Task>();
+    private List<TaskItem> tasks = new List<TaskItem>();
     private TaskRepository taskRepository = new TaskRepository();
 
     public TaskServices()
     {
         tasks = taskRepository.Load();
+
+        if (tasks.Count > 0)
+        {
+            int maxId = tasks.Max(t => t.Id);
+            Entity.SetNextId(maxId);
+        }
+
     }
 
-    public Task? FindById(int id)
+    public TaskItem? FindById(int id)
     {
-        foreach (Task task in tasks)
+        foreach (TaskItem task in tasks)
         {
             if (task.Id == id)
             {
@@ -23,7 +30,7 @@ public class TaskServices
         return null;
     }
 
-    public void AddTask(Task task)
+    public void AddTask(TaskItem task)
     {
         tasks.Add(task);
         taskRepository.Save(tasks);
@@ -32,7 +39,7 @@ public class TaskServices
 
     public void DeleteTask(int id)
     {
-        Task? task = FindById(id);
+        TaskItem? task = FindById(id);
 
         if (task == null)
         {
@@ -47,7 +54,7 @@ public class TaskServices
 
     public void CompleteTask(int id)
     {
-        Task? task = FindById(id);
+        TaskItem? task = FindById(id);
 
         if (task == null)
         {
@@ -70,7 +77,7 @@ public class TaskServices
 
         bool found = false;
 
-        foreach (Task task in tasks)
+        foreach (TaskItem task in tasks)
         {
             if (task.EffectiveDate <= DateOnly.FromDateTime(DateTime.Today))
             {
@@ -96,10 +103,10 @@ public class TaskServices
             return;
         }
 
-        foreach (Task task in tasks)
+        foreach (TaskItem task in tasks)
         {
             Console.WriteLine(
-            $"{task.Id} - {task.Status} - {task.Description} - {task.EffectiveDate}"
+                $"{task.Id} - {task.Status} - {task.Description} - {task.EffectiveDate}"
             );
         }
     }
@@ -108,7 +115,7 @@ public class TaskServices
     {
         bool found = false;
 
-        foreach (Task task in tasks)
+        foreach (TaskItem task in tasks)
         {
             if (task.Status.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
                 task.Description.Contains(searchText, StringComparison.OrdinalIgnoreCase))
@@ -127,11 +134,11 @@ public class TaskServices
         }
     }
 
-    public void FilterTasksByStatus(TaskStatus status)
+    public void FilterTasksByStatus(TaskItemStatus status)
     {
         bool found = false;
 
-        foreach (Task task in tasks)
+        foreach (TaskItem task in tasks)
         {
             if (task.Status == status)
             {
