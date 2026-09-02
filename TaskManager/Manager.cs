@@ -20,7 +20,6 @@ public class Manager
             Console.WriteLine("7. Filter tasks by status");
             Console.WriteLine("8. Exit");
 
-
             Console.Write("Choose an option: ");
             string? input = Console.ReadLine();
 
@@ -30,10 +29,10 @@ public class Manager
                     Console.Write("Enter task status (New, Pending, Completed): ");
                     string? statusInput = Console.ReadLine();
 
-                    if (!Enum.TryParse<TaskStatus>(
+                    if (!Enum.TryParse<TaskItemStatus>(
                         statusInput,
                         true,
-                        out TaskStatus status))
+                        out TaskItemStatus status))
                     {
                         Console.WriteLine("Invalid status.");
                         break;
@@ -50,7 +49,7 @@ public class Manager
 
                     Console.Write("Enter release date (yyyy-MM-dd): ");
 
-                    String? inputDate = Console.ReadLine();
+                    string? inputDate = Console.ReadLine();
                     if (string.IsNullOrWhiteSpace(inputDate) ||
                         !Regex.IsMatch(inputDate, @"^\d{4}-\d{2}-\d{2}$"))
                     {
@@ -64,7 +63,7 @@ public class Manager
                         break;
                     }
 
-                    Task task = new Task(status, description, givenEffectiveDate);
+                    TaskItem task = new TaskItem(status, description, givenEffectiveDate);
                     taskManage.AddTask(task);
                     break;
 
@@ -117,10 +116,10 @@ public class Manager
                     Console.Write("Enter status (New, Pending, Completed): ");
                     string? filterInput = Console.ReadLine();
 
-                    if (!Enum.TryParse<TaskStatus>(
+                    if (!Enum.TryParse<TaskItemStatus>(
                         filterInput,
                         true,
-                        out TaskStatus filterStatus))
+                        out TaskItemStatus filterStatus))
                     {
                         Console.WriteLine("Invalid status.");
                         break;

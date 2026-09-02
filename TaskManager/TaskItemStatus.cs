@@ -1,6 +1,6 @@
 ﻿namespace TaskManager;
 
-public enum TaskStatus
+public enum TaskItemStatus
 {
     New,
     Pending,

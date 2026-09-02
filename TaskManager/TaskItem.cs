@@ -1,12 +1,12 @@
 ﻿namespace TaskManager;
 
-public class Task : Entity
+public class TaskItem : Entity
 {
-    public TaskStatus Status { get; private set; }
+    public TaskItemStatus Status { get; private set; }
     public string Description { get; private set; }
     public DateOnly EffectiveDate { get; private set; }
 
-    public Task(TaskStatus status, string description, DateOnly effectiveDate)
+    public TaskItem(TaskItemStatus status, string description, DateOnly effectiveDate)
     {
         Status = status;
         Description = description;
@@ -15,6 +15,6 @@ public class Task : Entity
 
     public void Complete()
     {
-        Status = TaskStatus.Completed;
+        Status = TaskItemStatus.Completed;
     }
 }
