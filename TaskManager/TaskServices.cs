@@ -19,15 +19,17 @@ public class TaskServices
 
     public TaskItem? FindById(int id)
     {
-        foreach (TaskItem task in tasks)
-        {
-            if (task.Id == id)
-            {
-                return task;
-            }
-        }
+        //foreach (TaskItem task in tasks)
+        //{
+        //    if (task.Id == id)
+        //    {
+        //        return task;
+        //    }
+        //}
 
-        return null;
+        //return null;
+
+        return tasks.FirstOrDefault(t => t.Id == id);
     }
 
     public void AddTask(TaskItem task)
@@ -113,46 +115,75 @@ public class TaskServices
 
     public void SearchTask(string searchText)
     {
-        bool found = false;
+        //bool found = false;
 
-        foreach (TaskItem task in tasks)
-        {
-            if (task.Status.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
-                task.Description.Contains(searchText, StringComparison.OrdinalIgnoreCase))
-            {
-                Console.WriteLine(
-                    $"{task.Id} - {task.Status} - {task.Description}"
-                );
+        //foreach (TaskItem task in tasks)
+        //{
+        //    if (task.Status.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+        //        task.Description.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+        //    {
+        //        Console.WriteLine(
+        //            $"{task.Id} - {task.Status} - {task.Description}"
+        //        );
 
-                found = true;
-            }
-        }
+        //        found = true;
+        //    }
+        //}
 
-        if (!found)
+        //if (!found)
+        //{
+        //    Console.WriteLine("No matching tasks found.");
+        //}
+
+        var matchinTasks = tasks.Where(task =>
+        task.Status.ToString().Contains(searchText, StringComparison.OrdinalIgnoreCase) ||
+        task.Description.Contains(searchText, StringComparison.OrdinalIgnoreCase))
+        .ToList();
+
+        if (matchinTasks.Count == 0)
         {
             Console.WriteLine("No matching tasks found.");
+        }
+
+        foreach (TaskItem task in matchinTasks)
+        {
+            Console.WriteLine($"{task.Id} - {task.Status} - {task.Description}");
         }
     }
 
     public void FilterTasksByStatus(TaskItemStatus status)
     {
-        bool found = false;
+        //bool found = false;
 
-        foreach (TaskItem task in tasks)
+        //foreach (TaskItem task in tasks)
+        //{
+        //    if (task.Status == status)
+        //    {
+        //        Console.WriteLine(
+        //            $"{task.Id} - {task.Status} - {task.Description}"
+        //        );
+
+        //        found = true;
+        //    }
+        //}
+
+        //if (!found)
+        //{
+        //    Console.WriteLine("No tasks found with that status.");
+        //}
+
+        var matchingTasks = tasks.Where(task => task.Status == status)
+        .ToList();
+
+        if (matchingTasks.Count == 0)
         {
-            if (task.Status == status)
-            {
-                Console.WriteLine(
-                    $"{task.Id} - {task.Status} - {task.Description}"
-                );
-
-                found = true;
-            }
+            Console.WriteLine($"No matching tasks found for status: {status}");
+            return;
         }
 
-        if (!found)
+        foreach (TaskItem task in matchingTasks)
         {
-            Console.WriteLine("No tasks found with that status.");
+            Console.WriteLine($"{task.Id} - {task.Status} - {task.Description}");
         }
     }
 }
